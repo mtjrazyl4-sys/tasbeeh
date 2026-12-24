@@ -20,7 +20,7 @@ class TasbeehApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'المسبحة',
+      title: 'عداد التسبيح asd',
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF03150A),
@@ -101,6 +101,69 @@ class _TasbeehHomeState extends State<TasbeehHome> {
     _saveData();
   }
 
+  void _openSettings() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFF041F0B),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+        side: BorderSide(color: Color(0xFFD4AF37), width: 1.5),
+      ),
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text(
+                    "الإعدادات",
+                    style: TextStyle(color: Color(0xFFD4AF37), fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const Divider(color: Color(0xFF1F5B2C)),
+                  SwitchListTile(
+                    title: const Text("الاهتزاز عند التسبيح", style: TextStyle(color: Colors.white)),
+                    secondary: const Icon(Icons.vibration, color: Color(0xFFD4AF37)),
+                    activeColor: const Color(0xFF2ECC40),
+                    value: vibrationEnabled,
+                    onChanged: (val) {
+                      setState(() => vibrationEnabled = val);
+                      setModalState(() {});
+                      _saveData();
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.delete_forever, color: Colors.redAccent),
+                    title: const Text("مسح جميع الإحصائيات", style: TextStyle(color: Colors.white)),
+                    subtitle: const Text("سيتم تصفير العداد والإجمالي واليومي", style: TextStyle(color: Colors.white54, fontSize: 12)),
+                    onTap: () async {
+                      setState(() {
+                        count = 0;
+                        totalCount = 0;
+                        todayCount = 0;
+                      });
+                      _saveData();
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(this.context).showSnackBar(
+                        const SnackBar(content: Text("تم مسح الإحصائيات بنجاح"), backgroundColor: Color(0xFF0F7B22)),
+                      );
+                    },
+                  ),
+                  const ListTile(
+                    leading: Icon(Icons.info_outline, color: Color(0xFFD4AF37)),
+                    title: Text("عن التطبيق", style: TextStyle(color: Colors.white)),
+                    subtitle: Text("عداد التسبيح asd - الإصدار 1.0.0\nيعمل بدون إنترنت", style: TextStyle(color: Colors.white54, fontSize: 12)),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -125,7 +188,7 @@ class _TasbeehHomeState extends State<TasbeehHome> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _goldIconButton(Icons.settings, () {}),
+                      _goldIconButton(Icons.settings, _openSettings),
                       _goldIconButton(Icons.bar_chart, () {}),
                     ],
                   ),
@@ -200,9 +263,9 @@ class _TasbeehHomeState extends State<TasbeehHome> {
                               shadows: [Shadow(color: Colors.black, blurRadius: 10)],
                             ),
                           ),
-                          Positioned(
+                          const Positioned(
                             bottom: 18,
-                            child: Icon(Icons.circle_outlined, color: const Color(0xFFD4AF37), size: 36),
+                            child: Icon(Icons.circle_outlined, color: Color(0xFFD4AF37), size: 36),
                           ),
                         ],
                       ),
@@ -229,9 +292,9 @@ class _TasbeehHomeState extends State<TasbeehHome> {
                     ),
                     child: Column(
                       children: [
-                        Row(
+                        const Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
+                          children: [
                             Icon(Icons.menu_book, color: Color(0xFFD4AF37), size: 22),
                             SizedBox(width: 8),
                             Text("الأذكار المتاحة", style: TextStyle(color: Color(0xFFD4AF37), fontSize: 16, fontWeight: FontWeight.bold)),
