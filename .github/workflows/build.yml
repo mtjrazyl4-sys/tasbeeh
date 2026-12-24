@@ -26,8 +26,15 @@ jobs:
       - name: Create Android project files
         run: flutter create --platforms=android .
 
+      - name: Set app name
+        run: |
+          sed -i 's/android:label="tasbeeh"/android:label="عداد التسبيح asd"/g' android/app/src/main/AndroidManifest.xml
+
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Generate App Icons
+        run: dart run flutter_launcher_icons
 
       - name: Build APK
         run: flutter build apk --release
